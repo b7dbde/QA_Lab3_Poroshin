@@ -2,8 +2,16 @@
 
 namespace App\Controller;
 
+/**
+ * @class EventsController
+ * 
+ * @brief Контроллер, обрабатывающий мероприятия
+ */
 class EventsController extends AbstractController
 {
+    /**
+     * @brief Путь /events/. Выводит информацию о всех имеющихся мероприятиях, имеет фильтр по дате.
+     */
     public function index()
     {
         $eventRepository = $this->container->get('event_repository');
@@ -31,7 +39,12 @@ class EventsController extends AbstractController
         ]);   
     }
 
-    public function show($eventId)
+    /**
+     * @brief Путь /events/{id}. Выводит информацию о конкретном мероприятии.
+     * 
+     * @param int $eventId Path-параметр, Id мероприятия
+     */
+    public function show(int $eventId)
     {        
         $eventRepository = $this->container->get('event_repository');
         $categoryRepository = $this->container->get('category_repository');

@@ -2,9 +2,19 @@
 
 namespace App\Controller;
 
+/**
+ * @class BuyoutController
+ * 
+ * @brief Контроллер, обрабатывающий покупку
+ */
 class BuyoutController extends AbstractController
 {
-    public function show($eventId)
+    /**
+     * @brief Путь /events/{id}/. Выводит детали мероприятия и форму покупки.
+     * 
+     * @param int $eventId Path-параметр, Id мероприятия
+     */
+    public function show(int $eventId)
     {
         $eventRepository = $this->container->get('event_repository');
         $categoryRepository = $this->container->get('category_repository');
@@ -34,6 +44,11 @@ class BuyoutController extends AbstractController
         ]); 
     }
 
+    /**
+     * @brief Путь /events/{id}/process. Обрабатывает форму покупки.
+     * 
+     * @param int $eventId Path-параметр, Id мероприятия
+     */
     public function buy($eventId)
     {
         $eventRepository = $this->container->get('event_repository');

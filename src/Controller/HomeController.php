@@ -4,8 +4,19 @@ namespace App\Controller;
 
 use PDOException;
 
+/**
+ * @class HomeController
+ * 
+ * @brief Контроллер, обрабатывающий главную страницу
+ */
 class HomeController extends AbstractController
 {
+    /**
+     * @brief Путь /. Выводит главную страницу с несколькими ближайшими событиями.
+     * 
+     * \image html image.png
+     * 
+     */
     public function index()
     {
         $eventRepository = $this->container->get('event_repository');

@@ -1,3 +1,5 @@
 .vscode/
 vendor/
 public/static/images
+html
+latex
